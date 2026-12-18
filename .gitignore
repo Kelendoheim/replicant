@@ -1,0 +1,11 @@
+# Python (icon generator)
+__pycache__/
+*.py[cod]
+
+# Node — if JS dependencies are ever added
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --line: #2d333b;
+    --green: #3fb950;
+    --amber: #d29922;
+    --orange: #f0883e;
+    --red: #f85149;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    width: 360px;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  header .logo {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    flex: 0 0 auto;
+  }
+  header h1 { font-size: 15px; margin: 0; letter-spacing: .3px; }
+  header .tag { margin: 0; font-size: 11px; color: var(--muted); }
+  main { padding: 14px; }
+  #status { color: var(--muted); font-size: 12px; }
+
+  .score-wrap { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  #score { font-size: 44px; font-weight: 700; line-height: 1; }
+  #band { font-size: 13px; font-weight: 600; }
+  .score-sub { color: var(--muted); font-size: 11px; margin-bottom: 10px; }
+
+  .gauge {
+    height: 8px; border-radius: 4px; background: var(--panel-2);
+    overflow: hidden; margin-bottom: 4px; border: 1px solid var(--line);
+  }
+  #gaugeFill { height: 100%; width: 0%; border-radius: 4px; transition: width .4s ease, background .4s ease; }
+  .gauge-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; margin-bottom: 14px; }
+
+  .meta-line { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+
+  .signal { margin-bottom: 10px; }
+  .signal .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .signal .name { font-weight: 600; font-size: 12px; }
+  .signal .val { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .signal .bar { height: 5px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin-top: 3px; border: 1px solid var(--line); }
+  .signal .fill { height: 100%; border-radius: 3px; }
+  .signal .detail { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .signal .evidence { color: var(--accent); font-size: 11px; margin-top: 2px; word-wrap: break-word; }
+
+  .disclaimer {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 10.5px; line-height: 1.4;
+  }
+  .error {
+    color: var(--red); font-size: 12px; background: rgba(248,81,73,.08);
+    border: 1px solid rgba(248,81,73,.3); border-radius: 6px; padding: 10px;
+  }
+  .reason { color: var(--amber); font-size: 12px; }
+  footer { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/icon48.png" alt="Replicant logo">
+    <div>
+      <h1>Replicant</h1>
+      <p class="tag">AI-content confidence on this page</p>
+    </div>
+  </header>
+  <main>
+    <div id="status">Observing page assets&hellip;</div>
+
+    <div id="result" class="hidden">
+      <div class="score-wrap">
+        <div id="score">--</div>
+        <div id="band"></div>
+      </div>
+      <div class="score-sub">confidence that AI was involved &middot; 0&ndash;100</div>
+      <div class="gauge"><div id="gaugeFill"></div></div>
+      <div class="gauge-scale"><span>0 human</span><span>50</span><span>100 AI</span></div>
+
+      <div id="metaLine" class="meta-line"></div>
+      <div id="signals"></div>
+      <div id="reason" class="reason hidden"></div>
+      <div id="disclaimer" class="disclaimer"></div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </main>
+  <footer>
+    Replicant v0.1.0 &middot; heuristic signal, not a verdict &middot; reads the page, sends nothing off-device
+  </footer>
+  <script src="popup.js"></script>
+  </body>
+  </html>
